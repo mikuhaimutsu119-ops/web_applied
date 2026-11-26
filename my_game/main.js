@@ -2,10 +2,21 @@
 
 let gameState = "title";   // ゲーム全体の状態："title"・"play"・"pause"（このあと "gameover" も足す）
  
+// ゲームを最初の値に戻す（後から足す値も、ここに足す）
+function resetGame() {
+  resetPlayer();
+  resetEnemies();
+}
+ 
+// 始める：最初の値に戻してから、プレイ中にする
+function startGame() {
+  resetGame();
+  gameState = "play";
+}
 // ゲーム全体のキーボードイベント処理
 document.addEventListener("keydown", (e) => {
-  if (e.code === "Enter" && gameState === "title") {
-    gameState = "play";
+   if (e.code === "Enter" && (gameState === "title" || gameState === "gameover")) {
+    startGame();
   }
   if (e.code === "KeyP") {
     if (gameState === "play") {
@@ -18,12 +29,15 @@ document.addEventListener("keydown", (e) => {
 // 役割ごとの「動かす」関数を呼ぶ
 function update(dt) {
   if (gameState !== "play") {
-    //return;                 // プレイ中でなければ、動かさない
+    return;                 // プレイ中でなければ、動かさない
   }
   const prevBottom = player.y + player.h;   // 動かす前（前の回）の、プレイヤーの下の辺
   updatePlayer(dt);
   updateEnemies(dt);
   collideWithEnemies(prevBottom);
+  if (player.hp <= 0) {
+    gameState = "gameover";
+  }
 }
 
 // 画面のまん中に文字を書く
@@ -49,6 +63,9 @@ function draw() {
   drawPlayer();
   if (gameState === "pause") {
     drawMessage("PAUSE", "P でつづける");
+  }
+  if (gameState === "gameover") {
+    drawMessage("GAME OVER", "Enter でもう一度");
   }
 }
 
