@@ -36,7 +36,7 @@ function spawnEnemies(dt) {
         enemies.push(createEnemy(canvas.width - 32, -100));   // 右の端から、左へ
       }
     }
-    //spawnTimer = 0;
+    spawnTimer = 0;
     nextSpawn = 1 + Math.random() * 2;   // 次は 1〜3 秒のどれか
   }
 }
