@@ -2,11 +2,13 @@
 
 let gameState = "title";   // ゲーム全体の状態："title"・"play"・"pause"（このあと "gameover" も足す）
 let score = 0;             // 点数
+let scoreTimer = 0;
 // ゲームを最初の値に戻す（後から足す値も、ここに足す）
 function resetGame() {
   resetPlayer();
   resetEnemies();
-  //score = 0;
+  score = 0;
+  scoreTimer = 0;
 }
  
 // 始める：最初の値に戻してから、プレイ中にする
@@ -38,6 +40,14 @@ function update(dt) {
   if (gameState !== "play") {
     return;                 // プレイ中でなければ、動かさない
   }
+
+  scoreTimer += dt;
+
+  if (scoreTimer >= 2){
+    score = score + 1;
+    scoreTimer -= 2;
+  }
+
   const prevBottom = player.y + player.h;   // 動かす前（前の回）の、プレイヤーの下の辺
   updatePlayer(dt);
   spawnEnemies(dt);
@@ -73,7 +83,7 @@ function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   drawStage();
   if (gameState === "title") {
-    drawMessage("my game", "Enter で始める");
+    drawMessage("サバイブ・ザ・鳥", "Enter で始める");
     drawAim();
     return;                 // タイトルでは、敵とプレイヤーは描かない
   }

@@ -4,8 +4,8 @@ const mouse = { x: -100, y: -100 };   // 最初は画面の外
 
 canvas.addEventListener("pointermove", (e) => {
   const rect = canvas.getBoundingClientRect();   // canvas が、ページのどこにあるか
-  mouse.x = e.clientX ;               // canvas の左上からの位置に直す
-  mouse.y = e.clientY ;
+  mouse.x = e.clientX - rect.left;               // canvas の左上からの位置に直す
+  mouse.y = e.clientY - rect.top;
 });
 
 // 照準を描く（★ main.js の draw から呼ばれる）
