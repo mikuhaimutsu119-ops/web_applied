@@ -83,7 +83,7 @@ function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   drawStage();
   if (gameState === "title") {
-    drawMessage("サバイブ・ザ・鳥", "Enter で始める");
+    drawMessage("サバイブ・ザ・鳥", "Enter で始める");  //高得点を目指す
     drawAim();
     return;                 // タイトルでは、敵とプレイヤーは描かない
   }
