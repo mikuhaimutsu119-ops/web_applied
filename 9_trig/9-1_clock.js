@@ -11,7 +11,7 @@ function update(dt) {
   // 時計は dt を使わない。毎回、今の時刻から決め直す
   const now = new Date();
   sec = now.getSeconds();                           // 0〜59
-  angle = sec / 60 * 360 - 90;//angle = sec / 60 * Math.PI * 2 - Math.PI / 2;     // 1周（2π）の何割か。12時に合わせて 90度ずらす
+  angle = sec / 60 * Math.PI * 2 - Math.PI / 2;     // 1周（2π）の何割か。12時に合わせて 90度ずらす
 }
 
 function draw() {
